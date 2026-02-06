@@ -1,0 +1,77 @@
+@use '../styles/variables' as *;
+
+.dropdown {
+    position: relative;
+
+    .dropdown-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: $medium-gray;
+        font-size: 16px;
+        padding: 10px 0;
+
+        &:hover {
+            color: $almost-black;
+        }
+    }
+
+    .arrow-icon {
+        width: 10px;
+        height: 6px;
+        transition: transform 0.3s ease;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background-color: #fff;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        padding: 15px;
+        min-width: 150px;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &.mobile {
+        .dropdown-menu {
+            position: static;
+            box-shadow: none;
+            padding: 10px 20px;
+            background: transparent;
+        }
+    }
+
+    .dropdown-item {
+        a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: $medium-gray;
+            font-size: 14px;
+
+            &:hover {
+                color: $almost-black;
+            }
+        }
+    }
+
+    .item-icon {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media (max-width: $mobile) {
+    .dropdown {
+        .dropdown-menu {
+            position: static;
+            box-shadow: none;
+            padding-left: 20px;
+        }
+    }
+}
